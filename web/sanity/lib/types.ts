@@ -60,7 +60,7 @@ export type PortableTextLink = {
 export type PortableTextInternalLink = {
   _type: 'internalLink'
   item?: {
-    _type?: 'page' | 'post'
+    _type?: 'page' | 'post' | 'collection'
     slug?: string
   } | null
 }
@@ -68,6 +68,6 @@ export type PortableTextInternalLink = {
 export type PortableTextMarkLink = PortableTextLink | PortableTextInternalLink
 
 export type ResolvedLandingPage = {
-  _type?: 'page' | 'post'
+  _type?: 'page' | 'post' | 'collection'
   slug?: string | null
 } | null

@@ -392,9 +392,9 @@ const workflowSectionsAfterSeo: GuideSection[] = [
           />
         </Stack>
 
-        <GuideCallout tone="positive" title="Linking to an entry">
-          Any CTA or <strong>Internal Link</strong> in Portable Text can point to a Journal Entry. Pick
-          it by title and the site builds the address for you.
+        <GuideCallout tone="positive" title="Linking to an entry or a series">
+          Any CTA or <strong>Internal Link</strong> in Portable Text can point to a Journal Entry or a
+          Series. Pick it by title and the site builds the address for you.
         </GuideCallout>
       </Stack>
     ),

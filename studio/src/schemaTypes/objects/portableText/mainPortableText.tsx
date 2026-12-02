@@ -74,7 +74,7 @@ export const mainPortableTextMembers = [
             {
               name: 'item',
               type: 'reference',
-              to: [{type: 'page'}, {type: 'post'}],
+              to: [{type: 'page'}, {type: 'post'}, {type: 'collection'}],
             },
           ],
         },

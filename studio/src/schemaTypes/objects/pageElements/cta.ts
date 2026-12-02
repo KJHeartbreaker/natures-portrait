@@ -51,9 +51,9 @@ export const cta = defineType({
       title: 'Page',
       name: 'landingPageRoute',
       type: 'reference',
-      description: 'A page or journal entry on this site',
+      description: 'A page, journal entry, or series on this site',
       fieldset: 'destination',
-      to: [{type: 'page'}, {type: 'post'}],
+      to: [{type: 'page'}, {type: 'post'}, {type: 'collection'}],
     }),
     defineField({
       title: 'Site section',

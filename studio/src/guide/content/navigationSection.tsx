@@ -52,7 +52,7 @@ export const navigationSection: GuideSection = {
           items={[
             <>
               <strong>Navigation Item</strong> — one label in the header that goes to one destination
-              (a page, journal entry, external URL, etc.).
+              (a page, journal entry, series, external URL, etc.).
             </>,
             <>
               <strong>Navigation Dropdown</strong> — a parent label plus <strong>Dropdown Items</strong>:

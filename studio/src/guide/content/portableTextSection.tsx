@@ -89,9 +89,11 @@ export const portableTextSection: GuideSection = {
               number (<code>tel:</code>). Turn on “Open in new window” for other websites.
             </>,
             <>
-              <strong>Internal Link</strong>: pick a <strong>Page</strong> or{' '}
-              <strong>Journal Entry</strong> and the site builds the correct address. Use this rather
-              than pasting a naturesportrait.ca URL, so links survive slug changes.
+              <strong>Internal Link</strong>: pick a <strong>Page</strong>,{' '}
+              <strong>Journal Entry</strong>, or <strong>Series</strong> and the site builds the
+              correct address. Use this rather than pasting a naturesportrait.ca URL, so links
+              survive slug changes. For example, a journal entry can link back to the series its
+              photos belong to.
             </>,
           ]}
         />

@@ -164,6 +164,13 @@ export type PostReference = {
   [internalGroqTypeReferenceTo]?: 'post'
 }
 
+export type CollectionReference = {
+  _ref: string
+  _type: 'reference'
+  _weak?: boolean
+  [internalGroqTypeReferenceTo]?: 'collection'
+}
+
 export type SimplePortableText = {
   _type: 'simplePortableText'
   portableTextBlock?: Array<{
@@ -183,7 +190,7 @@ export type SimplePortableText = {
           _key: string
         }
       | {
-          item?: PageReference | PostReference
+          item?: PageReference | PostReference | CollectionReference
           _type: 'internalLink'
           _key: string
         }
@@ -214,7 +221,7 @@ export type PostPortableText = {
               _key: string
             }
           | {
-              item?: PageReference | PostReference
+              item?: PageReference | PostReference | CollectionReference
               _type: 'internalLink'
               _key: string
             }
@@ -268,7 +275,7 @@ export type MainPortableText = {
               _key: string
             }
           | {
-              item?: PageReference | PostReference
+              item?: PageReference | PostReference | CollectionReference
               _type: 'internalLink'
               _key: string
             }
@@ -371,13 +378,6 @@ export type HeroBanner = {
   disabled?: boolean
 }
 
-export type CollectionReference = {
-  _ref: string
-  _type: 'reference'
-  _weak?: boolean
-  [internalGroqTypeReferenceTo]?: 'collection'
-}
-
 export type FeaturedCollection = {
   _type: 'featuredCollection'
   eyebrow?: string
@@ -401,7 +401,7 @@ export type SanityFileAssetReference = {
 export type Cta = {
   _type: 'cta'
   title?: string
-  landingPageRoute?: PageReference | PostReference
+  landingPageRoute?: PageReference | PostReference | CollectionReference
   siteSection?: 'journal'
   link?: string
   anchor?: string
@@ -476,82 +476,6 @@ export type PhotoGridContainer = {
       } & PhotoItem)
   >
   disabled?: boolean
-}
-
-export type Collection = {
-  _id: string
-  _type: 'collection'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  title: string
-  slug: Slug
-  description?: string
-  photos?: Array<
-    {
-      _key: string
-    } & PhotoReference
-  >
-  coverPhoto?: PhotoReference
-}
-
-export type Photo = {
-  _id: string
-  _type: 'photo'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  image: AlbumMainImage
-  title?: string
-  location?: string
-  description?: SimplePortableText
-  dateCaptured?: string
-  cameraText?: string
-  lensText?: string
-  cameraRef?: GearReference
-  lensRef?: GearReference
-  focalLength?: number
-  aperture?: string
-  shutterSpeed?: string
-  iso?: number
-  referencedBy?: string
-}
-
-export type Gear = {
-  _id: string
-  _type: 'gear'
-  _createdAt: string
-  _updatedAt: string
-  _rev: string
-  kind: 'camera' | 'lens' | 'accessory'
-  brand: string
-  model: string
-  nickname?: string
-  exifMatchHints?: Array<string>
-  notes?: string
-  link?: string
-}
-
-export type SanityImageCrop = {
-  _type: 'sanity.imageCrop'
-  top: number
-  bottom: number
-  left: number
-  right: number
-}
-
-export type SanityImageHotspot = {
-  _type: 'sanity.imageHotspot'
-  x: number
-  y: number
-  height: number
-  width: number
-}
-
-export type Slug = {
-  _type: 'slug'
-  current: string
-  source?: string
 }
 
 export type Home = {
@@ -639,6 +563,22 @@ export type Page = {
   >
 }
 
+export type SanityImageCrop = {
+  _type: 'sanity.imageCrop'
+  top: number
+  bottom: number
+  left: number
+  right: number
+}
+
+export type SanityImageHotspot = {
+  _type: 'sanity.imageHotspot'
+  x: number
+  y: number
+  height: number
+  width: number
+}
+
 export type Post = {
   _id: string
   _type: 'post'
@@ -654,6 +594,66 @@ export type Post = {
   featured?: boolean
   subheader?: string
   body: PostPortableText
+}
+
+export type Collection = {
+  _id: string
+  _type: 'collection'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  title: string
+  slug: Slug
+  description?: string
+  photos?: Array<
+    {
+      _key: string
+    } & PhotoReference
+  >
+  coverPhoto?: PhotoReference
+}
+
+export type Photo = {
+  _id: string
+  _type: 'photo'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  image: AlbumMainImage
+  title?: string
+  location?: string
+  description?: SimplePortableText
+  dateCaptured?: string
+  cameraText?: string
+  lensText?: string
+  cameraRef?: GearReference
+  lensRef?: GearReference
+  focalLength?: number
+  aperture?: string
+  shutterSpeed?: string
+  iso?: number
+  referencedBy?: string
+}
+
+export type Gear = {
+  _id: string
+  _type: 'gear'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  kind: 'camera' | 'lens' | 'accessory'
+  brand: string
+  model: string
+  nickname?: string
+  exifMatchHints?: Array<string>
+  notes?: string
+  link?: string
+}
+
+export type Slug = {
+  _type: 'slug'
+  current: string
+  source?: string
 }
 
 export type Settings = {
@@ -969,6 +969,7 @@ export type AllSanitySchemaTypes =
   | Accordion
   | PageReference
   | PostReference
+  | CollectionReference
   | SimplePortableText
   | PostPortableText
   | MainPortableText
@@ -979,7 +980,6 @@ export type AllSanitySchemaTypes =
   | AlbumMainImage
   | MainImage
   | HeroBanner
-  | CollectionReference
   | FeaturedCollection
   | SanityFileAssetReference
   | Cta
@@ -989,15 +989,15 @@ export type AllSanitySchemaTypes =
   | AutoGallery
   | SeriesGrid
   | PhotoGridContainer
+  | Home
+  | Page
+  | SanityImageCrop
+  | SanityImageHotspot
+  | Post
   | Collection
   | Photo
   | Gear
-  | SanityImageCrop
-  | SanityImageHotspot
   | Slug
-  | Home
-  | Page
-  | Post
   | Settings
   | SanityAssistInstructionTask
   | SanityAssistTaskStatus
@@ -1078,6 +1078,12 @@ export type SettingsQueryResult = {
           landingPage:
             | {
                 _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
+            | {
+                _id: string
                 _type: 'page'
                 slug: string
                 title: string
@@ -1111,6 +1117,12 @@ export type SettingsQueryResult = {
           landingPage:
             | {
                 _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
+            | {
+                _id: string
                 _type: 'page'
                 slug: string
                 title: string
@@ -1139,6 +1151,12 @@ export type SettingsQueryResult = {
             } | null
           } | null
           landingPage:
+            | {
+                _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
             | {
                 _id: string
                 _type: 'page'
@@ -1474,6 +1492,12 @@ export type HomeQueryResult = {
                   item:
                     | {
                         _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
+                    | {
+                        _id: string
                         _type: 'page'
                         slug: string
                         title: string
@@ -1563,6 +1587,12 @@ export type HomeQueryResult = {
                   item:
                     | {
                         _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
+                    | {
+                        _id: string
                         _type: 'page'
                         slug: string
                         title: string
@@ -1631,6 +1661,12 @@ export type HomeQueryResult = {
           landingPage:
             | {
                 _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
+            | {
+                _id: string
                 _type: 'page'
                 slug: string
                 title: string
@@ -1676,6 +1712,12 @@ export type HomeQueryResult = {
                         _key: string
                         _type: 'internalLink'
                         item:
+                          | {
+                              _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
                           | {
                               _id: string
                               _type: 'page'
@@ -1779,6 +1821,12 @@ export type HomeQueryResult = {
                         _key: string
                         _type: 'internalLink'
                         item:
+                          | {
+                              _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
                           | {
                               _id: string
                               _type: 'page'
@@ -1921,6 +1969,12 @@ export type HomeQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -1948,7 +2002,7 @@ export type HomeQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -1961,6 +2015,12 @@ export type HomeQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -2058,6 +2118,12 @@ export type HomeQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -2085,7 +2151,7 @@ export type HomeQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -2098,6 +2164,12 @@ export type HomeQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -2219,6 +2291,12 @@ export type HomeQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -2246,7 +2324,7 @@ export type HomeQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -2259,6 +2337,12 @@ export type HomeQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -2554,6 +2638,12 @@ export type GetPageQueryResult = {
                   item:
                     | {
                         _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
+                    | {
+                        _id: string
                         _type: 'page'
                         slug: string
                         title: string
@@ -2643,6 +2733,12 @@ export type GetPageQueryResult = {
                   item:
                     | {
                         _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
+                    | {
+                        _id: string
                         _type: 'page'
                         slug: string
                         title: string
@@ -2711,6 +2807,12 @@ export type GetPageQueryResult = {
           landingPage:
             | {
                 _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
+            | {
+                _id: string
                 _type: 'page'
                 slug: string
                 title: string
@@ -2756,6 +2858,12 @@ export type GetPageQueryResult = {
                         _key: string
                         _type: 'internalLink'
                         item:
+                          | {
+                              _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
                           | {
                               _id: string
                               _type: 'page'
@@ -2859,6 +2967,12 @@ export type GetPageQueryResult = {
                         _key: string
                         _type: 'internalLink'
                         item:
+                          | {
+                              _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
                           | {
                               _id: string
                               _type: 'page'
@@ -3001,6 +3115,12 @@ export type GetPageQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -3028,7 +3148,7 @@ export type GetPageQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -3041,6 +3161,12 @@ export type GetPageQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -3138,6 +3264,12 @@ export type GetPageQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -3165,7 +3297,7 @@ export type GetPageQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -3178,6 +3310,12 @@ export type GetPageQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -3299,6 +3437,12 @@ export type GetPageQueryResult = {
                         item:
                           | {
                               _id: string
+                              _type: 'collection'
+                              slug: string
+                              title: string
+                            }
+                          | {
+                              _id: string
                               _type: 'page'
                               slug: string
                               title: string
@@ -3326,7 +3470,7 @@ export type GetPageQueryResult = {
                   _key: string
                   _type: 'cta'
                   title: string | null
-                  landingPageRoute?: PageReference | PostReference
+                  landingPageRoute?: CollectionReference | PageReference | PostReference
                   siteSection: 'journal' | null
                   link: string | null
                   anchor: string | null
@@ -3339,6 +3483,12 @@ export type GetPageQueryResult = {
                     } | null
                   } | null
                   landingPage:
+                    | {
+                        _id: string
+                        _type: 'collection'
+                        slug: string
+                        title: string
+                      }
                     | {
                         _id: string
                         _type: 'page'
@@ -3425,6 +3575,12 @@ export type GetCollectionQueryResult = {
               _key: string
               _type: 'internalLink'
               item:
+                | {
+                    _id: string
+                    _type: 'collection'
+                    slug: string
+                    title: string
+                  }
                 | {
                     _id: string
                     _type: 'page'
@@ -3692,6 +3848,12 @@ export type JournalPostQueryResult = {
                 item:
                   | {
                       _id: string
+                      _type: 'collection'
+                      slug: string
+                      title: string
+                    }
+                  | {
+                      _id: string
                       _type: 'page'
                       slug: string
                       title: string
@@ -3719,7 +3881,7 @@ export type JournalPostQueryResult = {
           _key: string
           _type: 'cta'
           title: string | null
-          landingPageRoute?: PageReference | PostReference
+          landingPageRoute?: CollectionReference | PageReference | PostReference
           siteSection: 'journal' | null
           link: string | null
           anchor: string | null
@@ -3732,6 +3894,12 @@ export type JournalPostQueryResult = {
             } | null
           } | null
           landingPage:
+            | {
+                _id: string
+                _type: 'collection'
+                slug: string
+                title: string
+              }
             | {
                 _id: string
                 _type: 'page'
@@ -3808,6 +3976,12 @@ export type JournalPostQueryResult = {
                           _key: string
                           _type: 'internalLink'
                           item:
+                            | {
+                                _id: string
+                                _type: 'collection'
+                                slug: string
+                                title: string
+                              }
                             | {
                                 _id: string
                                 _type: 'page'
@@ -3911,6 +4085,12 @@ export type JournalPostQueryResult = {
                           _key: string
                           _type: 'internalLink'
                           item:
+                            | {
+                                _id: string
+                                _type: 'collection'
+                                slug: string
+                                title: string
+                              }
                             | {
                                 _id: string
                                 _type: 'page'
@@ -4029,6 +4209,12 @@ export type AutoGalleryQueryResult = {
               _key: string
               _type: 'internalLink'
               item:
+                | {
+                    _id: string
+                    _type: 'collection'
+                    slug: string
+                    title: string
+                  }
                 | {
                     _id: string
                     _type: 'page'

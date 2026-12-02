@@ -20,8 +20,8 @@ export const ctaSection: GuideSection = {
         <GuideList
           items={[
             <>
-              <strong>Page</strong> — reference a <strong>Page</strong> or <strong>Journal Entry</strong>;
-              the site builds the correct URL.
+              <strong>Page</strong> — reference a <strong>Page</strong>, <strong>Journal Entry</strong>, or{' '}
+              <strong>Series</strong>; the site builds the correct URL.
             </>,
             <>
               <strong>Site section</strong> — a built-in part of the site that isn’t a Page. Choose{' '}

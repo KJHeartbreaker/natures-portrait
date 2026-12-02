@@ -91,6 +91,8 @@ function resolveLandingPageHref(landingPage: ResolvedLandingPage): string | null
   switch (landingPage._type) {
     case 'post':
       return `/journal/${landingPage.slug}`
+    case 'collection':
+      return `/series/${landingPage.slug}`
     case 'page':
       return `/${landingPage.slug}`
     default:
@@ -110,6 +112,7 @@ export function linkResolver(link: PortableTextMarkLink | CtaLike | undefined) {
     const item = (link as PortableTextInternalLink).item
     if (item?.slug) {
       if (item._type === 'post') return `/journal/${item.slug}`
+      if (item._type === 'collection') return `/series/${item.slug}`
       if (item._type === 'page') return `/${item.slug}`
       return `/${item.slug}`
     }
